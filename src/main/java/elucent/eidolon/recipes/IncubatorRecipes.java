@@ -186,11 +186,19 @@ public final class IncubatorRecipes {
         if (!"eidolon:incubator".equals(type)) {
             return;
         }
-        Ingredient input = CraftingHelper.getIngredient(JsonUtils.getJsonObject(json, "input"));
-        Ingredient catalyst = CraftingHelper.getIngredient(JsonUtils.getJsonObject(json, "catalyst"));
-        ItemStack result = CraftingHelper.getItemStack(JsonUtils.getJsonObject(json, "result"), JSON_CONTEXT);
+        Ingredient input = CraftingHelper.getIngredient(mapItemObject(JsonUtils.getJsonObject(json, "input")), JSON_CONTEXT);
+        Ingredient catalyst = CraftingHelper.getIngredient(mapItemObject(JsonUtils.getJsonObject(json, "catalyst")), JSON_CONTEXT);
+        ItemStack result = CraftingHelper.getItemStack(mapItemObject(JsonUtils.getJsonObject(json, "result")), JSON_CONTEXT);
         int ticks = JsonUtils.getInt(json, "ticks", IncubatorRecipe.DEFAULT_TICKS);
         RECIPES.put(id, new IncubatorRecipe(id, input, catalyst, result, ticks));
+    }
+
+    private static JsonObject mapItemObject(JsonObject object) {
+        JsonObject mapped = object.deepCopy();
+        if (mapped.has("item") && !mapped.has("data")) {
+            mapped.addProperty("data", 0);
+        }
+        return mapped;
     }
 
     private static void registerMissingBuiltIns() {
