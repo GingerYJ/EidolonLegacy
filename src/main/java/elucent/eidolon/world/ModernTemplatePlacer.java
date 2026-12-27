@@ -332,12 +332,24 @@ public final class ModernTemplatePlacer {
         tileTag.setInteger("y", target.getY());
         tileTag.setInteger("z", target.getZ());
 
+        if (tileTag.hasKey("LootTable", Constants.NBT.TAG_STRING)) {
+            tileTag.setString("LootTable", mapLootTable(tileTag.getString("LootTable")));
+            tileTag.removeTag("LootTableSeed");
+        }
+
         try {
             tile.readFromNBT(tileTag);
             tile.markDirty();
         } catch (RuntimeException e) {
             Eidolon.LOGGER.debug("Skipped incompatible structure tile NBT at {}", target, e);
         }
+    }
+
+    private static String mapLootTable(String table) {
+        if ("minecraft:chests/pillager_outpost".equals(table)) {
+            return "minecraft:chests/woodland_mansion";
+        }
+        return table;
     }
 
     private boolean fillEidolonChest(TileEntity tile, NBTTagCompound tileTag, Random random) {

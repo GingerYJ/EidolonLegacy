@@ -249,7 +249,7 @@ public final class AltarRituals {
         double power = JsonUtils.getFloat(json, "power", 0.0F);
         float health = JsonUtils.getFloat(json, "health", 0.0F);
         ItemStack result = json.has("result")
-                ? CraftingHelper.getItemStack(JsonUtils.getJsonObject(json, "result"), JSON_CONTEXT)
+                ? CraftingHelper.getItemStack(mapItemObject(JsonUtils.getJsonObject(json, "result")), JSON_CONTEXT)
                 : ItemStack.EMPTY;
         Ingredient focus = json.has("focus") ? parseIngredient(json.get("focus")) : Ingredient.EMPTY;
         Ingredient sacrifice = json.has("sacrifice") ? parseIngredient(json.get("sacrifice")) : null;
@@ -311,9 +311,17 @@ public final class AltarRituals {
             return Ingredient.EMPTY;
         }
         if (element.isJsonObject()) {
-            return CraftingHelper.getIngredient(element.getAsJsonObject(), JSON_CONTEXT);
+            return CraftingHelper.getIngredient(mapItemObject(element.getAsJsonObject()), JSON_CONTEXT);
         }
         return CraftingHelper.getIngredient(element);
+    }
+
+    private static JsonObject mapItemObject(JsonObject object) {
+        JsonObject mapped = object.deepCopy();
+        if (mapped.has("item") && !mapped.has("data")) {
+            mapped.addProperty("data", 0);
+        }
+        return mapped;
     }
 
     private static void registerMissingBuiltIns() {

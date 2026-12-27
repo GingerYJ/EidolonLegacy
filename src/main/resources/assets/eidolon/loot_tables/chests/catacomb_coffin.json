@@ -1,6 +1,7 @@
 {
   "pools": [
     {
+      "name": "main",
       "rolls": {
         "min": 3,
         "max": 5
@@ -44,6 +45,7 @@
       ]
     },
     {
+      "name": "pool1",
       "rolls": {
         "min": 6,
         "max": 9
